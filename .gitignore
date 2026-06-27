@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# PyInstaller build output
+build/
+dist/
+*.spec
+
+# Large bundled assets — NOT committed (obtained at build/run time; see README)
+bin/
+weights/
+installer_output/
+
+# App runtime data
+config.json
+*.log
+
+# User media / render outputs
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.m4v
+*.wmv
+*.flv
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code harness
+.claude/

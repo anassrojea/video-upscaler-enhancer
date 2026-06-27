@@ -1,0 +1,35 @@
+# =============================================================================
+# Video Upscaler & Enhancer — Python dependencies
+# Target: Python 3.10–3.12 on Windows + NVIDIA GPU (e.g. RTX 4060 Ti)
+#
+# IMPORTANT — do NOT just run `pip install -r requirements.txt` blindly for
+# torch. The CUDA build of torch must come from PyTorch's own index, and
+# `realesrgan` must be installed with --no-deps so it does NOT drag in the
+# unneeded gfpgan/facexlib chain. See README.md for the exact, ordered steps.
+# (Python 3.13/3.14 are NOT supported: no CUDA torch wheels + basicsr breaks.)
+# =============================================================================
+
+# ---- CUDA-enabled PyTorch (RTX 4060 Ti = Ada / sm_89; cu124 works great) ----
+# Install these FIRST, from the PyTorch CUDA index:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+torch
+torchvision
+
+# ---- Core runtime deps ------------------------------------------------------
+# numpy MUST stay < 2 — basicsr 1.4.2 is unmaintained and breaks on numpy 2.x.
+numpy<2
+opencv-python
+Pillow
+tqdm
+
+# ---- Real-ESRGAN stack ------------------------------------------------------
+# basicsr provides the RRDBNet arch + weight downloader used by Real-ESRGAN.
+basicsr==1.4.2
+
+# Install realesrgan WITHOUT deps so it doesn't pull gfpgan/facexlib (not used):
+#   pip install realesrgan==0.3.0 --no-deps
+realesrgan==0.3.0
+
+# ---- GUI extras -------------------------------------------------------------
+# Drag-and-drop support (optional; the app runs without it, DnD just disabled).
+tkinterdnd2
